@@ -1,0 +1,11 @@
+registry
+  env
+    group secret_vault
+      server VAULT_ADDR: Url required in production, stage
+      server VAULT_TOKEN: Secret required in production, stage
+
+  bindings
+    secret_vault: SecretProvider
+      adapter @plugin/secret-vault
+      endpoint env.VAULT_ADDR
+      auth keys env.VAULT_TOKEN
